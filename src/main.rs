@@ -56,7 +56,7 @@ fn main() {
         Poligono::new(
             vec![poligono1],
             Rgb([255, 99, 71]), 
-            Rgb([139, 0, 0]),  
+            Rgb([139, 0, 0]),   
         ),
         Poligono::new(
             vec![poligono2],
@@ -65,17 +65,15 @@ fn main() {
         ),
         Poligono::new(
             vec![poligono3],
-            Rgb([129, 199, 132]), 
+            Rgb([129, 199, 132]),
             Rgb([27, 94, 32]),    
         ),
         Poligono::new(
-            // Polígono 4 
             vec![poligono4, poligono5.clone()],
-            Rgb([255, 213, 79]), 
-            Rgb([230, 81, 0]),   
+            Rgb([255, 213, 79]),
+            Rgb([230, 81, 0]),  
         ),
     ];
-
     let ancho: u32 = 800;
     let alto: u32 = 450;
     let mut img: RgbImage = ImageBuffer::from_pixel(ancho, alto, Rgb([255, 255, 255]));
@@ -90,9 +88,10 @@ fn main() {
         poligono.dibujar_borde(&mut img);
     }
 
-    // El Polígono 5 
+    // El Polígono 5 (agujero) se dibuja con su propio contorno para
+    // visualizar claramente el borde del hueco, pero nunca se rellena.
     linea::dibujar_contorno(&mut img, &poligono5, Rgb([230, 81, 0]));
 
-    img.save("out.png").expect("No se pudo guardar out.png");
-    println!("out.png generado correctamente ({}x{})", ancho, alto);
+    img.save("out.bmp").expect("No se pudo guardar out.bmp");
+    println!("out.bmp generado correctamente ({}x{})", ancho, alto);
 }
