@@ -1,0 +1,1 @@
+pub type Punto = (f64, f64);
